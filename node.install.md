@@ -16,6 +16,8 @@ curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt install -y nodejs
 ```
 
+各コマンドの意味は [node.install.explain.md](node.install.explain.md) で解説しています。
+
 ```
 node -v
 npm -v
