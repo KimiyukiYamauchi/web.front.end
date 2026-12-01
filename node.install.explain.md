@@ -1,11 +1,11 @@
-# Node.js 24.x インストールコマンドの解説
+# Node.js 26.x インストールコマンドの解説
 
-Ubuntu や Debian 系の Linux 環境に、**NodeSource の公式リポジトリを追加して Node.js v24 系をインストールする**ための一連のコマンドです。
+Ubuntu や Debian 系の Linux 環境に、**NodeSource の公式リポジトリを追加して Node.js v26 系をインストールする**ための一連のコマンドです。
 
 OS 標準の `apt` リポジトリには古いバージョンの Node.js が登録されていることが多いため、比較的新しいバージョンを導入する際によく使われます。
 
 ```bash
-curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+curl -fsSL https://deb.nodesource.com/setup_26.x | sudo -E bash -
 sudo apt install -y nodejs
 ```
 
@@ -14,10 +14,10 @@ sudo apt install -y nodejs
 ## 1行目：リポジトリ登録スクリプトの取得と実行
 
 ```bash
-curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+curl -fsSL https://deb.nodesource.com/setup_26.x | sudo -E bash -
 ```
 
-Node.js 24.x を `apt` でインストールできるよう、システムにリポジトリ情報と公開鍵（GPGキー）を登録するセットアップスクリプトをネットから取得してそのまま実行しています。
+Node.js 26.x を `apt` でインストールできるよう、システムにリポジトリ情報と公開鍵（GPGキー）を登録するセットアップスクリプトをネットから取得してそのまま実行しています。
 
 | 要素 | 役割 |
 | :--- | :--- |
@@ -26,7 +26,7 @@ Node.js 24.x を `apt` でインストールできるよう、システムにリ
 | **`-s`** (`--silent`) | ダウンロードの進捗バーなどを非表示にします。 |
 | **`-S`** (`--show-error`) | `-s` で表示を消しつつ、エラーが起きたときだけはエラー内容を表示します。 |
 | **`-L`** (`--location`) | URL がリダイレクト（転送）された場合、転送先に自動で追従します。 |
-| **`https://...`** | NodeSource が提供している Node.js 24.x 用のセットアップスクリプトの URL です。 |
+| **`https://...`** | NodeSource が提供している Node.js 26.x 用のセットアップスクリプトの URL です。 |
 | **`\|`**（パイプ） | 左側（`curl`）で取得したスクリプトの中身を、ファイルに保存せず右側（`bash`）へ直接渡します。 |
 | **`sudo`** | システム設定を変更するため、管理者（root）権限で実行します。 |
 | **`-E`** (`--preserve-env`) | 現在のユーザーの環境変数（プロキシ設定など）を引き継いだまま `sudo` を実行します。 |
