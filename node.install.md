@@ -43,3 +43,36 @@ which -a node
 
 - バージョン管理ツールを使い続ける場合：そのツールで新しいバージョンをインストールして切り替える（例：`nvm install 26`、`proto install node 26 --pin global`）
 - apt で入れた Node.js を使う場合：`~/.bashrc` などにあるバージョン管理ツールの設定をコメントアウトし、ターミナルを開き直す
+
+### 設定をコメントアウトしても古い `node` が使われる場合
+
+`~/.bashrc` の設定をコメントアウトしても `~/.volta/...` などが残る場合は、次の2点を確認します。
+
+**1. `~/.bashrc` 以外のファイルにも設定が書かれていないか**
+
+バージョン管理ツールのインストーラは、`~/.profile` や `~/.bash_profile` などにも PATH の設定を書き込むことがあります。次のコマンドで探します（Volta の例。nvm や proto の場合は `volta` の部分を置き換えます）。
+
+```
+grep -n -i volta ~/.bashrc ~/.profile ~/.bash_profile ~/.bash_login ~/.zshrc ~/.zprofile 2>/dev/null
+```
+
+次のような行が見つかったら、それもコメントアウトします。
+
+```
+export VOLTA_HOME="$HOME/.volta"
+export PATH="$VOLTA_HOME/bin:$PATH"
+```
+
+`~/.profile` や `~/.bash_profile` はログインしたときに読み込まれるので、直したあとは一度ログアウトしてログインし直します。
+
+**2. 古い PATH を引き継いだままになっていないか**
+
+- すでに開いているターミナルの PATH は変わりません。新しいターミナルを開きます（`source ~/.bashrc` では、すでに追加された PATH は消えません）。
+- VSCode の中のターミナルは、VSCode を起動したときの PATH を引き継ぎます。VSCode のウィンドウをすべて閉じて、起動し直します。
+
+最後に次のコマンドで確認し、`.volta` などが出てこなくなり、`which -a node` の一番上が `/usr/bin/node` になっていれば完了です。
+
+```
+echo $PATH | tr ':' '\n'
+which -a node
+```
