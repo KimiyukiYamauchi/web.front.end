@@ -69,10 +69,10 @@ JavaScript の基礎から React、Next.js（TypeScript）までを段階的に�
 
 | ファイル | 内容 |
 | --- | --- |
-| [第5回 Reactの基礎](03.C.React/01_Reactの基礎.md) | 環境構築（Vite + TypeScript）、コンポーネントとJSX、props、state、自己紹介カード |
-| [第6回 イベント処理・リスト表示・スタイリング](03.C.React/02_イベント処理・リスト表示・スタイリング.md) | イベントハンドリング、制御コンポーネント、`map()` によるリスト表示、CSS Modules、買い物リスト |
-| [第7回 総合演習：メモアプリ（React版）](03.C.React/03_総合演習_メモアプリReact版.md) | Vanilla JS版との対応整理、メモアプリ（React版）、発展課題 |
-| [第7回 総合演習 実装例](03.C.React/04_総合演習.実装例.md) | メモアプリ（React版）の `App.tsx` / `App.module.css` 実装例 |
+| [第5回 Reactの基礎](02.C.React/01_Reactの基礎.md) | 環境構築（Vite + TypeScript）、コンポーネントとJSX、props、state、自己紹介カード |
+| [第6回 イベント処理・リスト表示・スタイリング](02.C.React/02_イベント処理・リスト表示・スタイリング.md) | イベントハンドリング、制御コンポーネント、`map()` によるリスト表示、CSS Modules、買い物リスト |
+| [第7回 総合演習：メモアプリ（React版）](02.C.React/03_総合演習_メモアプリReact版.md) | Vanilla JS版との対応整理、メモアプリ（React版）、発展課題 |
+| [第7回 総合演習 実装例](02.C.React/04_総合演習.実装例.md) | メモアプリ（React版）の `App.tsx` / `App.module.css` 実装例 |
 
 ### 環境構築
 
@@ -147,7 +147,7 @@ Markdown 内に以下のマーカーを置くと、その範囲が目次で置�
 ```
 web.front.end/
 ├── 01.B.Vanilla/        # モジュールB：Vanilla JavaScript 基礎（第1〜4回）
-├── 03.C.React/          # モジュールC：React 基礎（第5〜7回）
+├── 02.C.React/          # モジュールC：React 基礎（第5〜7回）
 ├── img/                 # 教材内で使用する画像
 ├── syllabus.md          # シラバス（48コマ版）
 ├── syllabus_38.md       # シラバス（38コマ版）
