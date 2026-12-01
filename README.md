@@ -59,20 +59,20 @@ JavaScript の基礎から React、Next.js（TypeScript）までを段階的に�
 
 | ファイル | 内容 |
 | --- | --- |
-| [第3回 基本文法](02.B.Vanilla/03_基本文法.md) | 変数とデータ型、分割代入・スプレッド演算子、演算子、制御構文、計算機アプリ |
-| [第4回 関数・スコープ・非同期処理](02.B.Vanilla/04_関数・スコープ・非同期処理.md) | 関数、スコープ、コールバック、Promise・async/await、ToDoリストアプリ |
-| [第5回 オブジェクト指向とクラス](02.B.Vanilla/05_オブジェクト指向とクラス.md) | クラス構文、オブジェクト指向の3原則、プロトタイプ、図形描画アプリ |
-| [第6回 配列・文字列・DOM操作／総合演習](02.B.Vanilla/06_配列・文字列・DOM操作_総合演習.md) | 配列メソッド、文字列・JSON、DOM操作、簡易メモアプリ（Vanilla JS版） |
-| [第6回 総合演習 実装例](02.B.Vanilla/07_総合演習.実装例.md) | メモアプリ（Vanilla JS版）の実装例 |
+| [第1回 基本文法](01.B.Vanilla/01_基本文法.md) | 変数とデータ型、分割代入・スプレッド演算子、演算子、制御構文、計算機アプリ |
+| [第2回 関数・スコープ・非同期処理](01.B.Vanilla/02_関数・スコープ・非同期処理.md) | 関数、スコープ、コールバック、Promise・async/await、ToDoリストアプリ |
+| [第3回 オブジェクト指向とクラス](01.B.Vanilla/03_オブジェクト指向とクラス.md) | クラス構文、オブジェクト指向の3原則、プロトタイプ、図形描画アプリ |
+| [第4回 配列・文字列・DOM操作／総合演習](01.B.Vanilla/04_配列・文字列・DOM操作_総合演習.md) | 配列メソッド、文字列・JSON、DOM操作、簡易メモアプリ（Vanilla JS版） |
+| [第4回 総合演習 実装例](01.B.Vanilla/05_総合演習.実装例.md) | メモアプリ（Vanilla JS版）の実装例 |
 
 ### モジュールC：React 基礎
 
 | ファイル | 内容 |
 | --- | --- |
-| [第7回 Reactの基礎](03.C.React/07_Reactの基礎.md) | 環境構築（Vite + TypeScript）、コンポーネントとJSX、props、state、自己紹介カード |
-| [第8回 イベント処理・リスト表示・スタイリング](03.C.React/08_イベント処理・リスト表示・スタイリング.md) | イベントハンドリング、制御コンポーネント、`map()` によるリスト表示、CSS Modules、買い物リスト |
-| [第9回 総合演習：メモアプリ（React版）](03.C.React/09_総合演習_メモアプリReact版.md) | Vanilla JS版との対応整理、メモアプリ（React版）、発展課題 |
-| [第9回 総合演習 実装例](03.C.React/10_総合演習.実装例.md) | メモアプリ（React版）の `App.tsx` / `App.module.css` 実装例 |
+| [第5回 Reactの基礎](03.C.React/01_Reactの基礎.md) | 環境構築（Vite + TypeScript）、コンポーネントとJSX、props、state、自己紹介カード |
+| [第6回 イベント処理・リスト表示・スタイリング](03.C.React/02_イベント処理・リスト表示・スタイリング.md) | イベントハンドリング、制御コンポーネント、`map()` によるリスト表示、CSS Modules、買い物リスト |
+| [第7回 総合演習：メモアプリ（React版）](03.C.React/03_総合演習_メモアプリReact版.md) | Vanilla JS版との対応整理、メモアプリ（React版）、発展課題 |
+| [第7回 総合演習 実装例](03.C.React/04_総合演習.実装例.md) | メモアプリ（React版）の `App.tsx` / `App.module.css` 実装例 |
 
 ### 環境構築
 
@@ -120,8 +120,8 @@ JavaScript の基礎から React、Next.js（TypeScript）までを段階的に�
 
 | リポジトリ | 内容 |
 | --- | --- |
-| [memo.js.tl](https://github.com/KimiyukiYamauchi/memo.js.tl) | 第6回 メモアプリ（Vanilla JS版）のひな形 |
-| [memo.react.tl](https://github.com/KimiyukiYamauchi/memo.react.tl) | 第9回 メモアプリ（React版）のひな形 |
+| [memo.js.tl](https://github.com/KimiyukiYamauchi/memo.js.tl) | 第4回 メモアプリ（Vanilla JS版）のひな形 |
+| [memo.react.tl](https://github.com/KimiyukiYamauchi/memo.react.tl) | 第7回 メモアプリ（React版）のひな形 |
 
 ## ツール
 
@@ -146,8 +146,8 @@ Markdown 内に以下のマーカーを置くと、その範囲が目次で置�
 
 ```
 web.front.end/
-├── 02.B.Vanilla/        # モジュールB：Vanilla JavaScript 基礎（第3〜6回）
-├── 03.C.React/          # モジュールC：React 基礎（第7〜9回）
+├── 01.B.Vanilla/        # モジュールB：Vanilla JavaScript 基礎（第1〜4回）
+├── 03.C.React/          # モジュールC：React 基礎（第5〜7回）
 ├── img/                 # 教材内で使用する画像
 ├── syllabus.md          # シラバス（48コマ版）
 ├── syllabus_38.md       # シラバス（38コマ版）
