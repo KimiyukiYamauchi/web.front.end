@@ -406,6 +406,144 @@ console.log(str.replace("Hello", "Hi")); // 最初の1つだけ置換
 console.log(str.replace(/Hello/g, "Hi")); // gフラグで全て置換
 ```
 
+`split` と `join` は、**文字列と配列を行き来する**ための、対になるメソッドです。
+
+| メソッド            | 呼び出す対象 | 変換の向き     | イメージ                                           |
+| ------------------- | ------------ | -------------- | -------------------------------------------------- |
+| `文字列.split(区切り)` | 文字列       | 文字列 → 配列 | `"a,b,c"` を `,` で切り分けて `["a", "b", "c"]` に |
+| `配列.join(区切り)`    | 配列         | 配列 → 文字列 | `["a", "b", "c"]` を `,` でつないで `"a,b,c"` に   |
+
+`split` は**文字列のメソッド**、`join` は**配列のメソッド**である点に注意しましょう（`"abc".join()` や `["a"].split()` はエラーになります）。
+
+#### `split`：文字列を区切って配列にする
+
+引数に渡した「区切り文字」の位置で文字列を切り分け、切り分けた部分を要素とする配列を返します。区切り文字そのものは結果に含まれません。元の文字列は変更されません。
+
+```js
+const csv = "apple,banana,cherry";
+console.log(csv.split(",")); // ["apple", "banana", "cherry"]
+
+const email = "taro@example.com";
+const [user, domain] = email.split("@"); // 分割代入と組み合わせると便利
+console.log(user, domain); // taro example.com
+
+const date = "2026-12-03";
+const [year, month, day] = date.split("-");
+console.log(year, month, day); // 2026 12 03（すべて「文字列」なので注意）
+```
+
+区切り文字の指定によって、結果が次のように変わります。
+
+```js
+// 区切り文字が見つからない → 元の文字列が1つだけ入った配列
+console.log("apple".split(",")); // ["apple"]
+
+// 空文字 "" を指定 → 1文字ずつに分割
+console.log("abc".split("")); // ["a", "b", "c"]
+
+// 引数を省略 → 分割されず、文字列全体が1つだけ入った配列
+console.log("abc".split()); // ["abc"]
+
+// 区切り文字が連続・末尾にある → その部分は空文字 "" になる
+console.log("a,,b,".split(",")); // ["a", "", "b", ""]
+
+// 空文字列を分割 → 空配列ではなく [""] になる
+console.log("".split(",")); // [""]
+
+// 第2引数で、取り出す要素数の上限を指定できる
+console.log("a,b,c,d".split(",", 2)); // ["a", "b"]
+```
+
+実際のデータでは、区切り文字の前後に余分なスペースが入っていることがよくあります。その場合は 1.3 の `map` と `trim`（前後の空白を取り除く）を組み合わせます。
+
+```js
+const input = "apple, banana , cherry";
+console.log(input.split(",")); // ["apple", " banana ", " cherry"]（空白が残る）
+console.log(input.split(",").map((s) => s.trim())); // ["apple", "banana", "cherry"]
+```
+
+区切り文字には**正規表現**も使えます。たとえば `/\s+/` は「1個以上の連続する空白（スペース・タブ・改行）」を表すので、空白の数がバラバラな文章を単語に分けられます。
+
+```js
+const sentence = "  hello   world  js ";
+console.log(sentence.trim().split(/\s+/)); // ["hello", "world", "js"]
+```
+
+#### `join`：配列の要素をつないで文字列にする
+
+配列の各要素を、引数に渡した「区切り文字」をはさみながらつなげて、1つの文字列を返します。元の配列は変更されません。
+
+```js
+const fruits = ["apple", "banana", "cherry"];
+
+console.log(fruits.join(" / ")); // "apple / banana / cherry"
+console.log(fruits.join("-")); // "apple-banana-cherry"
+console.log(fruits.join("")); // "applebananacherry"（区切りなしで連結）
+console.log(fruits.join()); // "apple,banana,cherry"（省略するとカンマ区切り）
+```
+
+要素が文字列でなくても、自動的に文字列に変換されてつながります。ただし `null` と `undefined` は空文字として扱われます。
+
+```js
+console.log([2026, 12, 3].join("/")); // "2026/12/3"
+console.log([1, null, undefined, 2].join("-")); // "1---2"
+```
+
+`map` で各要素を文字列に整形してから `join` でまとめる、という組み合わせもよく使います。
+
+```js
+const memos = ["本を読む", "買い物に行く"];
+const text = memos.map((memo, index) => `${index + 1}. ${memo}`).join("\n");
+console.log(text);
+// 1. 本を読む
+// 2. 買い物に行く
+```
+
+#### `split` と `join` を組み合わせる
+
+「`split` で配列にする → 配列として加工する → `join` で文字列に戻す」という流れは、文字列処理の定番パターンです。
+
+```js
+// 区切り文字を置き換える（"-" を "/" に）
+console.log("2026-12-03".split("-").join("/")); // "2026/12/03"
+
+// 文字列を反転する（文字列には reverse がないので、一度配列にする）
+console.log("hello".split("").reverse().join("")); // "olleh"
+
+// 単語の数を数える
+console.log("JavaScript is fun".split(" ").length); // 3
+```
+
+参考：`split(A).join(B)` は「`A` をすべて `B` に置き換える」のと同じ結果になるため、`replaceAll` がなかった頃は全置換の書き方としてよく使われていました。現在は `str.replaceAll("A", "B")` で書けます。
+
+```js
+const text2 = "I love JS and JS loves me";
+console.log(text2.split("JS").join("TS")); // "I love TS and TS loves me"
+console.log(text2.replaceAll("JS", "TS")); // 同じ結果
+```
+
+#### Pythonとの比較
+
+Pythonにも同じ機能がありますが、`join` の書き方が逆になっている点に注意しましょう。
+
+| 処理             | Python                      | JavaScript                  |
+| ---------------- | --------------------------- | --------------------------- |
+| 文字列 → リスト  | `"a,b,c".split(",")`        | `"a,b,c".split(",")`        |
+| リスト → 文字列  | `",".join(["a", "b", "c"])` | `["a", "b", "c"].join(",")` |
+| 空白で分割       | `" a  b ".split()`          | `" a  b ".trim().split(/\s+/)` |
+| 1文字ずつ分割    | `list("abc")`               | `"abc".split("")`           |
+
+Pythonの `split()`（引数なし）は空白でうまく分割してくれますが、JavaScriptの `split()`（引数なし）は**分割しない**ので、同じ感覚で使うと間違えます。
+
+#### 補足：絵文字を1文字ずつ分割するとき
+
+`split("")` は文字列を内部的な単位（UTF-16）で分割するため、絵文字などの一部の文字が壊れてしまいます。絵文字を含む可能性がある場合は、スプレッド構文 `[...str]` を使うと正しく1文字ずつに分けられます。
+
+```js
+console.log("😀あ".split("")); // ["\ud83d", "\ude00", "あ"]（絵文字が2つに割れてしまう）
+console.log([..."😀あ"]); // ["😀", "あ"]
+```
+
 ### 2.3 JSONの基本（parse / stringify）
 
 メモアプリでデータを保存する際に使う、非常に重要な仕組みです。
