@@ -95,6 +95,276 @@ console.log(sum); // 15
 
 **ポイント**：「元の配列は変更されない（`numbers` はそのまま）」ことを必ず確認しておきましょう。`map` / `filter` は新しい配列を返す、という性質がReactのstate更新の基本ルールにそのままつながります。
 
+#### 共通の仕組み：コールバック関数
+
+`forEach` / `map` / `filter` は、どれも「**配列の要素1つごとに、渡した関数（コールバック関数）を呼び出す**」メソッドです。コールバック関数には、次の3つの引数が順番に渡されます（使わない引数は省略してかまいません）。
+
+| 引数    | 中身                       | 例（`[10, 20, 30]` の2回目の呼び出し） |
+| ------- | -------------------------- | -------------------------------------- |
+| 第1引数 | 現在の要素                 | `20`                                   |
+| 第2引数 | 現在の要素のインデックス   | `1`                                    |
+| 第3引数 | 元の配列そのもの           | `[10, 20, 30]`                         |
+
+```js
+const scores = [10, 20, 30];
+
+scores.forEach((score, index, array) => {
+  console.log(score, index, array);
+});
+// 10 0 [10, 20, 30]
+// 20 1 [10, 20, 30]
+// 30 2 [10, 20, 30]
+```
+
+3つのメソッドの違いは、「**コールバック関数の戻り値をどう使うか**」と「**メソッド自体が何を返すか**」だけです。
+
+| メソッド  | コールバックの戻り値の意味     | メソッドの戻り値                     | 主な用途                     |
+| --------- | ------------------------------ | ------------------------------------ | ---------------------------- |
+| `forEach` | 使われない（無視される）       | `undefined`                          | 表示・ログ出力などの「処理」 |
+| `map`     | 新しい配列の要素になる         | 元と**同じ長さ**の新しい配列         | 各要素の「変換」             |
+| `filter`  | `true` なら残す／`false` なら捨てる | 元と**同じか短い**新しい配列    | 条件による「絞り込み」       |
+
+#### `forEach`：各要素に対して処理を「実行する」
+
+`for` 文の代わりに使える、もっとも素朴なメソッドです。新しい配列は作らず、`console.log` やDOMへの追加など「何かをする」ために使います。
+
+```js
+const fruits = ["apple", "banana", "cherry"];
+
+// for文で書いた場合
+for (let i = 0; i < fruits.length; i++) {
+  console.log(`${i + 1}番目: ${fruits[i]}`);
+}
+
+// forEachで書いた場合（インデックスの管理が不要になる）
+fruits.forEach((fruit, index) => {
+  console.log(`${index + 1}番目: ${fruit}`);
+});
+// 1番目: apple
+// 2番目: banana
+// 3番目: cherry
+
+// 戻り値は常に undefined なので、変数に入れても意味がない
+const result = fruits.forEach((fruit) => fruit.toUpperCase());
+console.log(result); // undefined
+```
+
+注意点：`forEach` は途中で `break` できません（コールバック内の `return` は「その回の処理を終える」だけで、`for` 文の `continue` に相当します）。途中で止めたい場合は `for...of` 文や、1.4 の `find` / `some` などを使いましょう。
+
+```js
+[1, 2, 3, 4].forEach((n) => {
+  if (n === 2) return; // 2 だけスキップ（ループ自体は続く）
+  console.log(n);
+});
+// 1
+// 3
+// 4
+```
+
+#### `map`：各要素を「変換」して新しい配列を作る
+
+「すべての要素に同じ変換をかけた、新しい配列がほしい」ときに使います。コールバック関数が `return` した値が、そのまま新しい配列の要素になります。**元の配列と同じ長さ**の配列が必ず返ってきます。
+
+```js
+const prices = [100, 250, 400];
+
+// 税込価格（10%）の配列を作る
+const taxIncluded = prices.map((price) => Math.floor(price * 1.1));
+console.log(taxIncluded); // [110, 275, 440]
+console.log(prices); // [100, 250, 400]（元の配列はそのまま）
+
+// 型を変えることもできる（数値 → 文字列）
+const labels = prices.map((price, index) => `商品${index + 1}: ${price}円`);
+console.log(labels); // ["商品1: 100円", "商品2: 250円", "商品3: 400円"]
+```
+
+実務では「オブジェクトの配列から、必要な情報だけを取り出す」用途でよく使います。
+
+```js
+const users = [
+  { id: 1, name: "田中", age: 25 },
+  { id: 2, name: "佐藤", age: 17 },
+  { id: 3, name: "鈴木", age: 32 },
+];
+
+// 名前だけの配列を作る
+const names = users.map((user) => user.name);
+console.log(names); // ["田中", "佐藤", "鈴木"]
+
+// オブジェクトを変換する（元のオブジェクトは書き換えず、スプレッド構文で新しいオブジェクトを作る）
+const usersWithAdult = users.map((user) => ({ ...user, isAdult: user.age >= 18 }));
+console.log(usersWithAdult[1]); // { id: 2, name: "佐藤", age: 17, isAdult: false }
+```
+
+アロー関数でオブジェクトを直接返すときは、`({ ... })` のように**丸括弧で囲む**必要があります（囲まないと `{` が関数本体の始まりと解釈されてしまいます）。
+
+Reactでは、この `map` を使って「データの配列」を「画面要素の配列」に変換し、リストを表示します（第5回以降で詳しく扱います）。
+
+```jsx
+// 参考：Reactでのリスト表示（イメージ）
+<ul>
+  {users.map((user) => (
+    <li key={user.id}>{user.name}</li>
+  ))}
+</ul>
+```
+
+#### `filter`：条件に合う要素だけを「絞り込む」
+
+コールバック関数が `true`（または truthy な値）を返した要素だけを集めた、新しい配列を作ります。要素の値そのものは変わらず、**数が減る（または同じ）**だけです。
+
+```js
+const users = [
+  { id: 1, name: "田中", age: 25 },
+  { id: 2, name: "佐藤", age: 17 },
+  { id: 3, name: "鈴木", age: 32 },
+];
+
+// 18歳以上のユーザーだけを残す
+const adults = users.filter((user) => user.age >= 18);
+console.log(adults); // [{ id: 1, name: "田中", age: 25 }, { id: 3, name: "鈴木", age: 32 }]
+
+// 条件に合う要素が1つもなければ、空配列が返る（null や undefined にはならない）
+const seniors = users.filter((user) => user.age >= 65);
+console.log(seniors); // []
+```
+
+`filter` は「**特定の要素を削除した新しい配列を作る**」ときにもよく使います。今回の総合演習（メモアプリ）や、Reactでの削除処理でも定番の書き方です。
+
+```js
+const memos = ["本を読む", "買い物に行く", "掃除をする"];
+
+// インデックス 1 のメモを「削除」した新しい配列を作る
+const deleteIndex = 1;
+const newMemos = memos.filter((memo, index) => index !== deleteIndex);
+console.log(newMemos); // ["本を読む", "掃除をする"]
+console.log(memos); // ["本を読む", "買い物に行く", "掃除をする"]（元の配列はそのまま）
+
+// id で削除する場合（Reactではこちらの形がよく出てくる）
+const remainingUsers = users.filter((user) => user.id !== 2);
+console.log(remainingUsers.map((user) => user.name)); // ["田中", "鈴木"]
+```
+
+#### 組み合わせて使う（メソッドチェーン）
+
+`map` と `filter` はどちらも新しい配列を返すので、`.` でつなげて続けて呼び出せます。上から順に「絞り込む → 変換する」と読めるので、処理の流れが分かりやすくなります。
+
+```js
+const users = [
+  { id: 1, name: "田中", age: 25 },
+  { id: 2, name: "佐藤", age: 17 },
+  { id: 3, name: "鈴木", age: 32 },
+];
+
+// 18歳以上のユーザーの名前を「〜さん」付きで取り出す
+const adultNames = users
+  .filter((user) => user.age >= 18) // ① 絞り込む
+  .map((user) => `${user.name}さん`); // ② 変換する
+
+console.log(adultNames); // ["田中さん", "鈴木さん"]
+```
+
+参考：Pythonのリスト内包表記と比べると、次のような対応関係になります。
+
+```python
+# Python
+adult_names = [f"{u['name']}さん" for u in users if u["age"] >= 18]
+```
+
+```js
+// JavaScript
+const adultNames = users.filter((u) => u.age >= 18).map((u) => `${u.name}さん`);
+```
+
+#### よくある間違い
+
+**① `map` で `{}` を使ったのに `return` を書き忘れる**
+
+アロー関数で `{}` を使うと、`return` を書かない限り戻り値は `undefined` になります。
+
+```js
+const numbers = [1, 2, 3];
+
+const wrong = numbers.map((n) => {
+  n * 2; // return がない！
+});
+console.log(wrong); // [undefined, undefined, undefined]
+
+const correct1 = numbers.map((n) => {
+  return n * 2;
+});
+const correct2 = numbers.map((n) => n * 2); // 1行なら {} と return を省略できる
+console.log(correct1, correct2); // [2, 4, 6] [2, 4, 6]
+```
+
+**② `forEach` の戻り値を使おうとする**
+
+新しい配列がほしいときは `forEach` ではなく `map` / `filter` を使います。
+
+```js
+const numbers = [1, 2, 3];
+
+// NG：forEach は常に undefined を返す
+const doubledNG = numbers.forEach((n) => n * 2);
+console.log(doubledNG); // undefined
+
+// OK
+const doubledOK = numbers.map((n) => n * 2);
+console.log(doubledOK); // [2, 4, 6]
+```
+
+**③ `map` / `filter` の中で元の配列やオブジェクトを書き換える**
+
+`map` / `filter` 自体は元の配列を変更しませんが、コールバックの中で要素（オブジェクト）を直接書き換えると、元のデータも変わってしまいます。Reactでは画面が正しく更新されない原因になるので、新しいオブジェクトを作って返す習慣をつけましょう。
+
+```js
+const items = [{ name: "りんご", price: 100 }];
+
+// NG：元のオブジェクトを直接書き換えている
+const ngItems = items.map((item) => {
+  item.price = item.price * 2;
+  return item;
+});
+console.log(items[0].price); // 200（元のデータまで変わってしまった！）
+
+// OK：スプレッド構文で新しいオブジェクトを作る
+const original = [{ name: "りんご", price: 100 }];
+const okItems = original.map((item) => ({ ...item, price: item.price * 2 }));
+console.log(original[0].price); // 100（元のデータはそのまま）
+console.log(okItems[0].price); // 200
+```
+
+**④ `filter` のコールバックで条件を `return` し忘れる**
+
+`{}` を使って `return` を忘れると、すべて `undefined`（falsy）扱いになり、結果が空配列になります。
+
+```js
+const numbers = [1, 2, 3, 4];
+const evens = numbers.filter((n) => {
+  n % 2 === 0; // return がない！
+});
+console.log(evens); // []
+```
+
+#### 練習問題
+
+次の配列を使って、コンソールで試してみましょう。
+
+```js
+const products = [
+  { id: 1, name: "ノート", price: 150, stock: 10 },
+  { id: 2, name: "ボールペン", price: 100, stock: 0 },
+  { id: 3, name: "消しゴム", price: 80, stock: 5 },
+  { id: 4, name: "ファイル", price: 300, stock: 2 },
+];
+```
+
+1. `forEach` を使って、`"ノート: 150円"` のように全商品を1行ずつ表示する
+2. `map` を使って、商品名だけの配列 `["ノート", "ボールペン", "消しゴム", "ファイル"]` を作る
+3. `filter` を使って、在庫（`stock`）がある商品だけの配列を作る
+4. `filter` と `map` を組み合わせて、「100円以上で在庫がある商品」の名前の配列 `["ノート", "ファイル"]` を作る
+5. `filter` を使って、`id` が `3` の商品を取り除いた新しい配列を作る（`products` は変更しないこと）
+
 ### 1.4 その他のES6配列メソッド
 
 ```js
