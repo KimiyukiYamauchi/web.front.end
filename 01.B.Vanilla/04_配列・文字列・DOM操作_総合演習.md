@@ -348,7 +348,9 @@ console.log(evens); // []
 
 #### 練習問題
 
-次の配列を使って、コンソールで試してみましょう。
+`practice_array.js` というファイルを作成し、次の配列を使って各問題のコードを書いてみましょう。書けたら `node practice_array.js` で実行して、結果を確認します。
+
+`practice_array.js`：
 
 ```js
 const products = [
