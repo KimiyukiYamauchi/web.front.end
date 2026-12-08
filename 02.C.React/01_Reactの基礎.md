@@ -384,7 +384,7 @@ export default App;
 - props（親→子への読み取り専用データ）とstate（コンポーネント自身が持つ、変化する値）の違いを理解した
 - 自己紹介カードで、props・useStateを組み合わせて実装した
 
-次回（第6回）は、イベント処理・制御コンポーネント・`map()`によるリスト表示・CSS Modulesを学びます。今日軽く触れた `onClick` や `value`/`onChange` を、本格的に扱っていきます。
+次回は、イベント処理・制御コンポーネント・`map()`によるリスト表示・CSS Modulesを学びます。今日軽く触れた `onClick` や `value`/`onChange` を、本格的に扱っていきます。
 
 ## 参考リンク
 
