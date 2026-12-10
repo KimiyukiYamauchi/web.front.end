@@ -25,6 +25,7 @@
 - [5. 総合演習：自己紹介カードコンポーネント](#5-総合演習自己紹介カードコンポーネント)
   - [完成イメージ](#完成イメージ)
   - [発展課題（時間が余ったら）](#発展課題時間が余ったら)
+  - [発展課題の実装例](#発展課題の実装例)
 - [まとめ・次回予告](#まとめ次回予告)
 - [参考リンク](#参考リンク)
 
@@ -374,6 +375,62 @@ export default App;
 - 「いいね」を10回押したら「ありがとう！」のメッセージを表示する（`{likeCount >= 10 && <p>...</p>}`）
 - カードの色をpropsで受け取り、`style={{ backgroundColor: color }}` で切り替える
 - 自己紹介カードを3人分、配列＋`map()`で表示してみる
+
+### 発展課題の実装例
+
+3つの発展課題をすべて取り入れた実装例です。
+
+```tsx
+import { useState } from "react";
+
+type ProfileCardProps = {
+  name: string;
+  bio: string;
+  color: string;
+};
+
+function ProfileCard({ name, bio, color }: ProfileCardProps) {
+  const [likeCount, setLikeCount] = useState(0);
+
+  return (
+    <div className="profile-card" style={{ backgroundColor: color }}>
+      <h3>{name}</h3>
+      <p>{bio}</p>
+      <button onClick={() => setLikeCount(likeCount + 1)}>
+        いいね！ {likeCount}
+      </button>
+      {likeCount >= 10 && <p>ありがとう！</p>}
+    </div>
+  );
+}
+
+const profiles = [
+  { id: 1, name: "田中太郎", bio: "Webフロントエンドを勉強中です。", color: "#e3f2fd" },
+  { id: 2, name: "佐藤花子", bio: "Reactが好きです。", color: "#fce4ec" },
+  { id: 3, name: "鈴木一郎", bio: "TypeScriptに挑戦中です。", color: "#e8f5e9" },
+];
+
+function App() {
+  return (
+    <div>
+      {profiles.map((profile) => (
+        <ProfileCard
+          key={profile.id}
+          name={profile.name}
+          bio={profile.bio}
+          color={profile.color}
+        />
+      ))}
+    </div>
+  );
+}
+
+export default App;
+```
+
+- **メッセージ表示**：`{条件 && 要素}` と書くと、条件が `true` のときだけ要素が表示されます
+- **カードの色**：`style` には `{{ }}` でオブジェクトを渡します（外側の `{}` がJSXの埋め込み、内側の `{}` がオブジェクト）。CSSのプロパティ名は `background-color` ではなく `backgroundColor` のようにキャメルケースで書きます
+- **配列＋`map()`**：配列の各要素を `<ProfileCard />` に変換して並べます。`map()` で要素を並べるときは、各要素を区別するための `key` を指定します（`key` については次回詳しく扱います）。`key` はReactが使う特別な属性で、propsとしてコンポーネントには渡りません
 
 ---
 
